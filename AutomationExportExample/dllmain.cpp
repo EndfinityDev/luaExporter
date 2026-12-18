@@ -7,7 +7,7 @@
 
 #include "..\Include\AuCarExportDLL.h"
 
-#include "EXPVERSION.h"
+#include "BuildDate.h"
 
 #include <windows.h>
 #include <shobjidl.h>
@@ -33,7 +33,7 @@ AuCarExpErrorCode AuCarExportDLL::GetExporterName(AuCarExpArray<wchar_t>& name, 
 //This is for display in the UI only (to help when users report bugs, etc.). Automation does nothing else with this information.
 AuCarExpErrorCode AuCarExportDLL::GetExporterVersion(unsigned int* VersionNumber)
 {
-	*VersionNumber = EXPVERSION;
+	*VersionNumber = BUILD_DATE_INT;
 
 	return AuCarExpErrorCode_Success;
 }
@@ -143,38 +143,38 @@ AuCarExpErrorCode AuCarExportDLL::AddFixtureMeshes(const AuCarExpArray<AuCarExpM
 }
 
 //Export an engine mesh
-AuCarExpErrorCode  AuCarExportDLL::AddEngineMesh(const AuCarExpMesh* mesh, const wchar_t* name)
+AuCarExpErrorCode AuCarExportDLL::AddEngineMesh(const AuCarExpMesh* mesh, const wchar_t* name)
 {
 	return AuCarExpErrorCode_Success;
 }
 
 //Export an engine mesh whose mesh data is shared with another mesh
-AuCarExpErrorCode  AuCarExportDLL::AddEngineMeshInstance(const AuCarExpMeshInstance* meshInstance)
+AuCarExpErrorCode AuCarExportDLL::AddEngineMeshInstance(const AuCarExpMeshInstance* meshInstance)
 {
 	return AuCarExpErrorCode_Success;
 }
 
 //Export an exhaust line
 //meshes will include piping, catalytic converter, mufflers and exhaust tip fixture (if present)
-AuCarExpErrorCode  AuCarExportDLL::AddExhaust(const AuCarExpArray<AuCarExpMesh*>& meshes, const AuCarExpArray<AuCarExpVector>& points)
+AuCarExpErrorCode AuCarExportDLL::AddExhaust(const AuCarExpArray<AuCarExpMesh*>& meshes, const AuCarExpArray<AuCarExpVector>& points, bool endsInOutlet)
 {
 	return AuCarExpErrorCode_Success;
 }
 
 //Set the driver and bonnet camera positions
-AuCarExpErrorCode  AuCarExportDLL::AddCameraPositions(const AuCarExpCameraData& driverCam, const AuCarExpCameraData& bonnetCam)
+AuCarExpErrorCode AuCarExportDLL::AddCameraPositions(const AuCarExpCameraData& driverCam, const AuCarExpCameraData& bonnetCam)
 {
 	return AuCarExpErrorCode_Success;
 }
 
 //Export a pair of wheels (either front or back), including the suspension meshes
-AuCarExpErrorCode  AuCarExportDLL::AddWheelPair(const AuCarExpWheelData& wheelData, const bool isFront)
+AuCarExpErrorCode AuCarExportDLL::AddWheelPair(const AuCarExpWheelData& wheelData, const bool isFront)
 {
 	return AuCarExpErrorCode_Success;
 }
 
 //Export the chassis meshes
-AuCarExpErrorCode  AuCarExportDLL::AddChassis(const AuCarExpArray<AuCarExpMesh*>& meshes)
+AuCarExpErrorCode AuCarExportDLL::AddChassis(const AuCarExpArray<AuCarExpMesh*>& meshes)
 {
 	return AuCarExpErrorCode_Success;
 }
@@ -397,3 +397,36 @@ AuCarExpErrorCode AuCarExportDLL::GetLuaFile(AuCarExpArray<wchar_t>& stringBuffe
 	return AuCarExpErrorCode_Success;
 }
 
+
+//Gets info for an OK/Cancel dialog to show to the user before exporting
+//Empty strings will result in no dialog shown
+AuCarExpErrorCode AuCarExportDLL::GetDialogData(AuCarExpUIDialogData* retDialogData, wchar_t const* locale, const AuCarExpCarData* carData)
+{
+	/*
+	AuExpManager::CreateInstance();
+
+	//get the export directory:
+	std::wstring exportDirectory;
+	const AuCarExpErrorCode status = AuExpManager::Instance()->GetExportDirectory(exportDirectory);
+
+	if (status == AuCarExpErrorCode_Success)
+	{
+		exportDirectory += L"\\";
+		exportDirectory += carData->GetCarName();
+
+		//check the directory exists:
+		const DWORD att = GetFileAttributes(exportDirectory.c_str());
+
+		if (att != INVALID_FILE_ATTRIBUTES && att & FILE_ATTRIBUTE_DIRECTORY)
+		{
+			//directory exists, show a confirm overwrite message to the user:
+			wcscpy_s(retDialogData->Heading, L"Confirm overwrite?");
+			wcscpy_s(retDialogData->Message, L"This car export already exists and will be overwritten.");
+		}
+	}
+
+	return status;
+	*/
+
+	return AuCarExpErrorCode_Success;
+}

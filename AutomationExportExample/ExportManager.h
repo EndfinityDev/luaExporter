@@ -6,7 +6,6 @@
 #pragma once
 
 #include "luaExporter.h"
-#include "EXPVERSION.h"
 
 class AuExpManager
 {
